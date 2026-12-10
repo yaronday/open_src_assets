@@ -163,12 +163,7 @@ The system runs sequential Gauss-Seidel style updates:
 
 $$\omega_k^{(m+1)}=\omega_k^{(m)}-\frac{1}{\frac{P'(\omega_k^{(m)})}{P(\omega_k^{(m)})}-\sum_{\substack{j=1 \\ j \ne k}}^{n}\frac{1}{\omega_k^{(m)}-\omega_j^{(m)}}}$$
 
-where:
-
-- $\omega_k^{(m)}$ denotes the approximation to the $k$-th root at iteration $m$.
-- $k=1,\ldots,n$ indexes the roots.
-- $m=0,1,2,\ldots$, with $m=0$ the initial guess.
-- Thus, $\omega_3^{(4)}$ is the third root approximation after four refinement updates, i.e. the fifth iteration.
+where $\omega_k^{(m)}$ denotes the approximation to the $k$-th root at iteration $m$.
 
 ### Memory Isolation & State Persistence
 
