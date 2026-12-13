@@ -161,7 +161,7 @@ The system runs sequential Gauss-Seidel style updates:
 
 $$\omega_k^{(m+1)}=\omega_k^{(m)}-\frac{1}{\frac{P'(\omega_k^{(m)})}{P(\omega_k^{(m)})}-\sum_{\substack{j=1 \\ j \ne k}}^{n}\frac{1}{\omega_k^{(m)}-\omega_j^{(m)}}}$$
 
-where $\omega_k^{(m)}$ denotes the approximation to the $k$-th root at iteration $m$.
+where $\omega_k^{(m)}$ denotes the approximation to the k-th root at iteration m.
 
 ### Memory Isolation & State Persistence
 
