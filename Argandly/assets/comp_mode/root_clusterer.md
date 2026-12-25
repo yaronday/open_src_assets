@@ -103,7 +103,7 @@ relative to their macro position (~1.0). The engine dynamically expands the grou
 resolving the scattered points back into a single definitive center of mass with its correct multiplicity.
 
 ```text
-ω₁:  1.0050 - 0.0032j (x10)     <-- Consolidated root displaying true multiplicity
+ω₁:  1.0050 - 0.0032j (x10)     <-- Consolidated root, displaying true multiplicity
 Sum: 10.0496 - 0.0324j
 Product: 1.0502 - 0.0339j
 ```
