@@ -1,11 +1,11 @@
 ## Appendix A: Root Clusterer
 
-When analyzing complex polynomials, structural challenges arise due to **numerical multiplicity clustering** and **visual flickering during coefficient mutations**.  
+In complex polynomial analysis, root-cluster splitting and root scattering emerge both from the intrinsic sensitivity of multiple roots and under coefficient mutations.
 Argandly solves these issues through a specialized post-processing pipeline.
 
 ### 1. Root Clustering Engine
 
-High-multiplicity roots computed via numerical solvers like Aberth-Ehrlich, often scatter into micro-clusters of distinct points,  
+High-multiplicity roots computed via numerical solvers like Aberth-Ehrlich often scatter into micro-clusters of distinct points,  
 due to floating-point limitations and rounding errors.  
 To present clean algebraic roots to researchers, Argandly passes raw roots through an agglomerative spatial clustering pipeline,  
 implemented via an optimized **Union-Find (UF)** algorithm featuring path compression and union-by-rank.
@@ -64,7 +64,8 @@ the UF algorithm groups them into a single, connected component, and calculates 
 ω₄:  0.0000 - 1.0000e4j
 ω₅:  0.0000 - 100.0000j
 
-Product is 2.6615e-90, which violates the expected value of 1e-8.
+Sum: -3.2628e-51
+Product:  2.6615e-90            <-- doesn't match the expected value of 1e-8
 ```
 
 ##### Scenario 2: Optimized Precision Floor ($\epsilon_{\text{abs}} = 6.7\times10^{-11}$)
@@ -79,7 +80,8 @@ Lowering $\epsilon_{\text{abs}}$ below the micro-root magnitude allows the algor
 ω₅:  0.0000 - 1.0000e4j
 ω₆:  0.0000 - 100.0000j
 
-Product: 1.0000e-8
+Sum: -3.2628e-51
+Product:  1.0000e-8
 ```
 
 #### Case B: Relative Tolerance ($\epsilon_{\text{rel}}$) and Macro-Scale Clustering (The $10$-th-Order Decoupling)
