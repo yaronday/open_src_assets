@@ -6,7 +6,7 @@ Argandly solves these issues through a specialized post-processing pipeline.
 ### 1. Root Clustering Engine
 
 High-multiplicity roots computed via numerical solvers like Aberth-Ehrlich often scatter into micro-clusters of distinct points due to floating-point limitations and rounding errors.  
-To present clean algebraic roots to researchers, Argandly passes raw roots through an agglomerative spatial clustering pipeline implemented via an optimized **Union-Find (UF)** algorithm featuring path compression and union-by-rank.
+To present clean algebraic roots to researchers, Argandly passes raw roots through an agglomerative spatial clustering pipeline implemented via an optimized **Union-Find (UF)** algorithm featuring path halving and union-by-rank.
 
 - **Mathematical Condition**: An edge is established between two discrete root approximations z1 and z2 if they satisfy an adaptive, non-accumulative dual-tolerance proximity condition:
 
