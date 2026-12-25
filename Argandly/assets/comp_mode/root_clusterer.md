@@ -75,7 +75,7 @@ Product:  1.0000e-8
 High-degree algebraic identities suffer from extreme sensitivity to floating-point representation limits.  
 This example demonstrates how a macro-scale relative tolerance consolidates scattered variations into their intended algebraic multiplicity.
 
-- **Target Test Roots**: 1.0 with multiplicity 10: $(z-1)^{10}$
+- **Target Test Roots**: 1.0 with multiplicity 10 $\implies (z-1)^{10}$
 - **Expanded Characteristic Equation**:
 
 $$z^{10} - 10z^9 + 45z^8 - 120z^7 + 210z^6 - 252z^5 + 210z^4 - 120z^3 + 45z^2 - 10z + 1 = 0$$
