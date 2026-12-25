@@ -7,16 +7,16 @@ When analyzing complex polynomials, structural challenges arise due to **numeric
 High-multiplicity roots computed via numerical solvers like Aberth-Ehrlich often scatter into micro-clusters of distinct points due to floating-point limitations and rounding errors.  
 To present clean algebraic roots to researchers, Argandly passes raw roots through an agglomerative spatial clustering pipeline implemented via an optimized **Union-Find (UF)** algorithm featuring path compression and union-by-rank.
 
-- **Mathematical Condition**: An edge is established between two discrete root approximations $z_1$ and $z_2$ if they satisfy an adaptive, non-accumulative dual-tolerance proximity condition:
+- **Mathematical Condition**: An edge is established between two discrete root approximations z1 and z2 if they satisfy an adaptive, non-accumulative dual-tolerance proximity condition:
 
 $$
 \Vert z_1 - z_2 \Vert \le \max\left(\epsilon_{\text{abs}}, \epsilon_{\text{rel}} \max\left(|z_1|, |z_2|\right)\right)
 $$
 
-- **Absolute Tolerance $(\epsilon_{\text{abs}})$**: Stabilizes micro-scale root isolation near the origin $(|z| \to 0)$, acting as a hard floor against machine-epsilon noise where relative scaling vanishes.
+- **Absolute Tolerance $(\epsilon_{\text{abs}})$**: Stabilizes micro-scale root isolation near the origin (|z| -> 0), acting as a hard floor against machine-epsilon noise where relative scaling vanishes.
 - **Relative Tolerance $(\epsilon_{\text{rel}})$**: Dynamically scales to handle high-magnitude, volatile root clusters (e.g., ill-conditioned systems like the **Wilkinson Catastrophe**). This matches the proximity window proportionally to the macro-scale boundary of the roots, preventing chaotic splitting caused by floating-point coefficient roundoff.
 
-- **UF Transitive Aggregation**: By executing a Disjoint-Set Union model, the system guarantees a complete **Transitive Closure**. If root $A$ clusters with root $B$, and root $B$ clusters with root $C$, the algorithm safely collapses all three elements into a shared topological set. This robustly handles high-degree algebraic multiplicities, such as $(z-1)^{10}$, where micro-roots form a continuous chain.
+- **UF Transitive Aggregation**: By executing a Disjoint-Set Union model, the system guarantees a complete **Transitive Closure**. If root A clusters with root B, and root B clusters with root C, the algorithm safely collapses all three elements into a shared topological set. This robustly handles high-degree algebraic multiplicities, such as $(z-1)^{10}$, where micro-roots form a continuous chain.
 
 - **Online Centroid Tracking**: To maximize arithmetic accuracy and avoid late-pass iteration overhead, the cluster engine maintains running real and imaginary coordinate metrics directly during the component `unite` step.  
    Once sets are finalized, the definitive cluster coordinates are resolved directly via their centroid:
