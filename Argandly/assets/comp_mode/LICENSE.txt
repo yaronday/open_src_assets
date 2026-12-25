@@ -1,6 +1,6 @@
 SOFTWARE LICENSE AGREEMENT
 
-Copyright © 2026 Yaron Dayan. All rights reserved.
+Copyright © 2026-present Yaron Dayan. All rights reserved.
 
 1. PROPRIETARY RIGHTS
 This software, including all source code, assets, graphics, and documentation, 
