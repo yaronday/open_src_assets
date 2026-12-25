@@ -1,6 +1,7 @@
 ## Appendix A: Root Clusterer
 
-When analyzing complex polynomials, structural challenges arise due to **numerical multiplicity clustering** and **visual flickering during coefficient mutations**. Argandly solves these issues through a specialized post-processing pipeline.
+In complex polynomial analysis, root-cluster splitting and root scattering emerge both from the intrinsic sensitivity of multiple roots and under coefficient mutations.
+Argandly solves these issues through a specialized post-processing pipeline.
 
 ### 1. Root Clustering Engine
 
@@ -49,7 +50,8 @@ Because the true micro-roots $(|\pm 10^{-10}i|)$ fall well within the absolute t
 ω₄:  0.0000 - 1.0000e4j
 ω₅:  0.0000 - 100.0000j
 
-Product is 2.6615e-90, which violates the expected value of 1e-8.
+Sum: -3.2628e-51
+Product:  2.6615e-90            <-- doesn't match the expected value of 1e-8
 ```
 
 ##### Scenario 2: Optimized Precision Floor $(\epsilon_{\text{abs}} = 6.7\times10^{-11})$
@@ -64,7 +66,8 @@ Lowering $\epsilon_{\text{abs}}$ below the micro-root magnitude allows the algor
 ω₅:  0.0000 - 1.0000e4j
 ω₆:  0.0000 - 100.0000j
 
-Product: 1.0000e-8
+Sum: -3.2628e-51
+Product:  1.0000e-8
 ```
 
 #### Case B: Relative Tolerance $(\epsilon_{\text{rel}})$ and Macro-Scale Clustering (The 10-th-Order Decoupling)
@@ -72,7 +75,7 @@ Product: 1.0000e-8
 High-degree algebraic identities suffer from extreme sensitivity to floating-point representation limits.  
 This example demonstrates how a macro-scale relative tolerance consolidates scattered variations into their intended algebraic multiplicity.
 
-- **Target Test Roots**: 1.0 with multiplicity 10 $\implies (z-1)^{10}$
+- **Target Test Roots**: 1.0 with multiplicity 10: $(z-1)^{10}$
 - **Expanded Characteristic Equation**:
 
 $$z^{10} - 10z^9 + 45z^8 - 120z^7 + 210z^6 - 252z^5 + 210z^4 - 120z^3 + 45z^2 - 10z + 1 = 0$$
